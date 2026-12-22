@@ -49,6 +49,17 @@ Chrome; touch buttons appear on mobile.
   item and drift charge, plus a live **timing tower** (all 8 racers with
   gaps to you), a **minimap** with every kart's dot, and a race-progress
   strip. The finish brings a full standings panel with times.
+- The scene is drawn with classic pseudo-3D technique: segmented road
+  projection with alternating light/dark bands, exponential distance fog
+  into the horizon colour, three parallax mountain layers sliding at
+  different rates through bends, and painter's-algorithm depth sorting.
+  Karts are volumetric vector builds — shaded top deck, side pods with
+  intakes, rear face with diffuser and exhausts, cylindrical tyres with
+  rotating rims, a suited driver gripping a turning steering wheel —
+  that roll into corners, yaw their tails out while drifting, and ride
+  on visible suspension. Drift sparks shift yellow → orange → blue as
+  the charge banks, tyre marks stay on the asphalt, and speed brings a
+  slight FOV stretch, edge vignette and boost micro-shake.
 
 ## Layout
 
