@@ -51,6 +51,9 @@ export function createWorld(seed = 7) {
       spinUntil: 0,
       driftCharge: 0,
       drifting: false,
+      inSnowbank: false,   // currently carving packed snow (SNOWDRIFT)
+      snowdriftUntil: 0,   // HUD banner window after a snowdrift charge
+      snowdrifts: 0,       // lifetime count, shown on the results panel
       steerVisual: 0,
       targetOffset: i % 2 === 0 ? -0.42 : 0.42,
       thinkAt: rand() * 2,
@@ -150,7 +153,7 @@ function advance(world, racer, dt) {
   racer.z += dz;
   racer.travelled += dz;
 
-  // Shortcut gate: only counts on the grass at the gate offset.
+  // Shortcut gate: only counts on the snowfield at the gate offset.
   const gate = track.shortcut;
   const gateZ = gate.segment * ROAD.segmentLength;
   if (before < gateZ && racer.z >= gateZ && Math.abs(racer.offset - gate.offset) < 0.45 && racer.speed > 3000) {
@@ -196,11 +199,27 @@ function stepPlayer(world, dt, input) {
 
   // Drifting: hold drift while steering at speed to bank a mini-boost,
   // release to fire it. The kart yaws hard and scrubs a little speed.
+  // SNOWDRIFT: is the kart carving through a roadside snowbank right now?
+  // The bank zone is the mound's lateral footprint on this segment.
+  p.inSnowbank = segment.snowbanks.some((bank) => Math.abs(p.offset - bank.offset) < 0.42);
+  const snowdrifting = p.inSnowbank && input.drift && steer !== 0
+    && p.speed > RACE.maxSpeed * 0.45 && !spinning;
+
   const wantsDrift = input.drift && steer !== 0 && p.speed > RACE.maxSpeed * 0.45 && !spinning;
   if (wantsDrift) {
     p.drifting = true;
-    p.driftCharge = Math.min(1.6, p.driftCharge + dt / RACE.driftChargeSeconds);
-    if (Math.random() < 0.6) emit(world, 'driftSmoke', p);
+    // Packed snow bites: charge far faster than tarmac drifting, throw a
+    // rooster-tail of snow spray, and banner it so the line reads clearly.
+    const rate = snowdrifting ? RACE.snowdriftChargeRate : 1;
+    p.driftCharge = Math.min(1.6, p.driftCharge + rate * dt / RACE.driftChargeSeconds);
+    if (snowdrifting) {
+      emit(world, 'snowSpray', p);
+      if (world.raceTime >= p.snowdriftUntil) {
+        p.snowdrifts += 1;
+        say(world, '❄ SNOWDRIFT +BOOST', 1.6);
+      }
+      p.snowdriftUntil = world.raceTime + 0.9;
+    } else if (Math.random() < 0.6) emit(world, 'driftSmoke', p);
   } else {
     if (p.drifting && p.driftCharge >= 1) {
       p.boostUntil = Math.max(p.boostUntil, world.raceTime + 0.9 + p.driftCharge * 0.5);
@@ -227,9 +246,12 @@ function stepPlayer(world, dt, input) {
     p.speed += RACE.naturalDecel * dt;
   }
   const offRoad = Math.abs(p.offset) > 1;
-  if (offRoad && p.speed > RACE.offRoadLimit && !boosting) {
+  // Deep snow drags like grass — unless you are snowdrifting, where the
+  // packed bank carries the kart at full speed. That waiver is what makes
+  // the wide snowbank line genuinely faster than tiptoeing the apex.
+  if (offRoad && p.speed > RACE.offRoadLimit && !boosting && !snowdrifting) {
     p.speed += RACE.offRoadDecel * dt;
-    if (Math.random() < 0.5) emit(world, 'grass', p);
+    if (Math.random() < 0.5) emit(world, 'snowKick', p);
   }
   p.speed = clamp(p.speed, 0, ceiling);
   if (input.useItem) useItem(world, p);

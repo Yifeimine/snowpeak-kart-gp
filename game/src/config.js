@@ -24,11 +24,15 @@ export const RACE = {
   brake: -11500,
   naturalDecel: -2600,
   offRoadDecel: -8200,
-  offRoadLimit: 4200,      // grass caps your speed unless you found the shortcut
+  offRoadLimit: 4200,      // deep snow caps your speed unless you found the shortcut
   centrifugal: 0.31,       // how hard a curve throws the kart outward
   steerRate: 2.35,         // lateral units per second at full lock
   driftSteerBonus: 1.55,   // extra yaw authority while drifting
   driftChargeSeconds: 0.85,// drift this long to bank a mini-boost
+  // SNOWDRIFT: carving a drift through a roadside snowbank charges the
+  // drift meter this many times faster and skips the off-road slowdown —
+  // the packed-snow line on the outside of a bend is the fast line.
+  snowdriftChargeRate: 2.6,
   collisionSlowdown: 0.42, // fraction of speed kept after bumping a rival
 };
 
@@ -55,16 +59,25 @@ export const ITEMS = {
 };
 
 export const PALETTE = {
-  skyTop: '#2b6cb0',
-  skyMid: '#7ec8f7',
+  skyTop: '#2563a8',
+  skyMid: '#6fbdf2',
   skyLow: '#dff3ff',
-  farPeak: '#8fb8dd',
-  nearPeak: '#5b84ad',
+  // Three mountain layers, far to near: fog-pale, mid blue, deep slate,
+  // then pale snow hills in front — aerial perspective in four steps.
+  farPeak: '#a8cbe8',
+  midPeak: '#7ba7cf',
+  nearPeak: '#4f7ba6',
+  nearHill: '#cfe6f7',
   snow: '#ffffff',
-  meadowLight: '#7abd4e',
-  meadowDark: '#72b448',
-  asphaltLight: '#5b5f6a',
-  asphaltDark: '#545862',
+  // Snowfield verges: white packed snow with pale-blue shadow stripes, so
+  // the dark asphalt and red/white rumble strips stay the clearest line.
+  snowfieldLight: '#f4f9fd',
+  snowfieldDark: '#e0edf8',
+  icePatch: 'rgba(140,200,240,0.55)',
+  snowbankShadow: '#93bfe6',
+  // Asphalt bands differ enough to read as streaming stripes at speed.
+  asphaltLight: '#666c78',
+  asphaltDark: '#4c515c',
   rumbleLight: '#f4f4f5',
   rumbleDark: '#e5484d',
   laneMark: '#f8fafc',

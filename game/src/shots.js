@@ -33,14 +33,19 @@ function stageCover(world, onStep) {
   runFrames(world, 2, { steer: 0, accelerate: true, brake: false, drift: false, useItem: false }, onStep);
 }
 
-/** Drift: full-lock slide through the summit hairpin, boost banked. */
+/**
+ * Drift: SNOWDRIFT through the summit hairpin — the player carves the
+ * packed snowbank on the outside of the bend (bank offset -1.34), so the
+ * genuine rules throw snow spray, banner "SNOWDRIFT +BOOST" and charge
+ * the drift meter at the snowdrift rate.
+ */
 function stageDrift(world, onStep) {
   world.phase = PHASE.racing;
   world.raceTime = 19.4;
   const hairpin = world.track.segments.findIndex((s) => s.curve > 5.4);
   const player = world.racers[0];
   player.lap = 2;
-  place(world, player, hairpin - 4, -0.28, RACE.maxSpeed * 0.97);
+  place(world, player, hairpin - 4, -1.15, RACE.maxSpeed * 0.97);
   player.item = 'nitro';
   // Rivals strung through the bend ahead and one right on the player's tail.
   const spots = [[26, -0.4], [17, 0.3], [9, -0.55], [-7, 0.45], [38, 0.1], [-16, -0.3], [52, -0.2]];
@@ -48,10 +53,8 @@ function stageDrift(world, onStep) {
     r.lap = 2;
     place(world, r, hairpin + spots[i][0], spots[i][1], RACE.maxSpeed * r.skill);
   });
-  world.message = '🔥 Drift boost ready!';
-  world.messageUntil = world.raceTime + 3;
+  // No preset banner: the SNOWDRIFT message must come from the mechanic.
   runFrames(world, 36, { steer: 0.72, accelerate: true, brake: false, drift: true, useItem: false }, onStep);
-  player.driftCharge = 1.25;
 }
 
 /** Item: star-power comeback — shield bubble, boost flames, peel ahead. */

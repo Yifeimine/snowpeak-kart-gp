@@ -50,6 +50,7 @@ export function buildTrack() {
       p2: { world: { y, z: (n + 1) * ROAD.segmentLength }, camera: {}, screen: {} },
       sprites: [],
       crates: [],
+      snowbanks: [], // packed-snow mounds: { offset } — see SNOWDRIFT
       colour: Math.floor(n / ROAD.rumbleLength) % 2,
       fog: 0,
       clip: 0,
@@ -91,7 +92,7 @@ export function segmentAt(track, z) {
 
 /**
  * Scatter pines, snow rocks, banners and item crates, and mark the dirt
- * shortcut: a glowing gate on the grass of the downhill stretch. Driving
+ * shortcut: a glowing gate on the snowfield of the downhill stretch. Driving
  * through the gate skips a chunk of the S-bends — risky, off-road slow,
  * but a genuine comeback line.
  */
@@ -130,7 +131,7 @@ function decorateTrack(track) {
     }
   }
 
-  // The shortcut gate sits on the downhill grass; crossing it teleports the
+  // The shortcut gate sits on the downhill snowfield; crossing it teleports the
   // kart forward past the next bends (world.js applies the jump).
   const gateSegment = Math.min(total - 90, 612);
   track.shortcut = {
@@ -141,5 +142,20 @@ function decorateTrack(track) {
   segs[gateSegment].sprites.push({ kind: 'shortcutGate', offset: track.shortcut.offset, scale: 1 });
   for (let i = gateSegment - 6; i < gateSegment + 8; i++) {
     if (segs[i]) segs[i].sprites.push({ kind: 'dirtPatch', offset: 1.55, scale: 1 });
+  }
+
+  // Snowbanks: ploughed-up packed snow lining the outside of every real
+  // bend (plus both verges of the start straight, so the grid shot shows
+  // them). Drifting through a snowbank is the SNOWDRIFT line — world.js
+  // charges the drift meter extra and waives the off-road slowdown there,
+  // so the wide, snowy line through a hairpin can beat the tidy apex.
+  for (let i = 0; i < total; i++) {
+    const seg = segs[i];
+    if (Math.abs(i - gateSegment) < 12) continue; // keep the shortcut clear
+    if (Math.abs(seg.curve) > 1.8) {
+      seg.snowbanks.push({ offset: -Math.sign(seg.curve) * 1.34 });
+    } else if (i >= 34 && i <= 66) {
+      seg.snowbanks.push({ offset: -1.34 }, { offset: 1.34 });
+    }
   }
 }
