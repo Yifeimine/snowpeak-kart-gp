@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Snowpeak Kart GP — 3-lap mountain kart racer</title>
+<link rel="icon" href="data:,"><text y=%22.9em%22 font-size=%2290%22>🏎</text></svg>">
+<meta name="description" content="Race 7 rivals over a snow-peak pass: drift boosts, item crates, banana peels and a dirt shortcut. Keyboard and touch, runs offline.">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1526; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #game { display: block; touch-action: none; box-shadow: 0 18px 60px rgba(0,0,0,.55); }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .touch { display: none; position: fixed; z-index: 5; gap: 10px; }
+  .touch button {
+    width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55);
+    background: rgba(10,18,32,.5); color: #fff; font-size: 24px; font-weight: 800;
+    touch-action: none; -webkit-user-select: none; user-select: none;
+  }
+  .touch button.active { background: rgba(255,207,63,.75); color: #111827; }
+  #touch-steer { left: 14px; bottom: 16px; }
+  #touch-pedals { right: 14px; bottom: 16px; }
+  @media (pointer: coarse) { .touch { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Snowpeak Kart GP: steer with arrow keys or A and D, accelerate with up or W, drift with shift, use items with space"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="touch" id="touch-steer">
+  <button data-touch="left" aria-label="Steer left">◀</button>
+  <button data-touch="right" aria-label="Steer right">▶</button>
+  <button data-touch="drift" aria-label="Drift">🌀</button>
+</div>
+<div class="touch" id="touch-pedals">
+  <button data-touch="item" aria-label="Use item">🎁</button>
+  <button data-touch="brake" aria-label="Brake">⬇</button>
+  <button data-touch="gas" aria-label="Accelerate">⬆</button>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
