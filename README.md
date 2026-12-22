@@ -53,6 +53,15 @@ Chrome; touch buttons appear on mobile.
   projection with alternating light/dark bands, exponential distance fog
   into the horizon colour, three parallax mountain layers sliding at
   different rates through bends, and painter's-algorithm depth sorting.
+  The scenery is volumetric too: polyhedral peaks split by ridge lines
+  into lit and lee faces with gullies and irregular dripping snow caps,
+  cone pines built from stacked scalloped branch discs under thick snow
+  loads, three-ball snowmen with fluttering scarves, puff-stacked clouds
+  with shaded bellies, a steel-truss START·FINISH gantry with pennants
+  and floodlights, a terraced grandstand with roof snow and icicles,
+  ploughed snowbank lumps, wind-rippled snowfields with sparkle glints
+  and pressed tracks, and foreground pine boughs and snow mounds
+  sweeping the frame edges as the nearest parallax plane.
   Karts are volumetric vector builds — shaded top deck, side pods with
   intakes, rear face with diffuser and exhausts, cylindrical tyres with
   rotating rims, a suited driver gripping a turning steering wheel —
