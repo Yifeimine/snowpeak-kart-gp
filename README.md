@@ -5,6 +5,11 @@ make.fun "Make the best kart racer game" bounty. Eight racers, item crates,
 drift boosts, banana peels, star power and a dirt shortcut — all original
 vector art and synthesised sound, zero assets, zero network requests.
 
+**The one-line mechanic: SNOWDRIFT.** Packed-snow banks line the outside of
+every bend. Drift through a snowbank and you throw a rooster-tail of snow
+spray, charge your drift boost 2.6× faster, and skip the off-road slowdown
+— the wide, snowy line through a hairpin beats the tidy apex.
+
 ## Play
 
 ```sh
@@ -31,12 +36,19 @@ Chrome; touch buttons appear on mobile.
   comebacks are always live. Peels spin rivals out (shield blocks one hit),
   star power boosts *and* shoves anyone you touch.
 - **Drifting** through the hairpins charges a mini-boost; release SHIFT to
-  fire it. Grass slows you down, curves throw you outward, bumps cost speed.
-- A glowing **SHORTCUT** gate on the downhill grass skips a chunk of bends —
+  fire it. Deep snow slows you down, curves throw you outward, bumps cost
+  speed.
+- **❄ SNOWDRIFT**: the ploughed snowbanks on the outside of each bend are
+  packed hard. Carve a drift through one and the drift meter charges 2.6×
+  faster with no off-road drag, under a spray of snow — risk the wide line,
+  bank a bigger boost, and slingshot past on the exit. The results panel
+  counts your snowdrifts.
+- A glowing **SHORTCUT** gate on the downhill snowfield skips a chunk of bends —
   off-road slow and easy to miss, but race-changing if you thread it.
-- HUD shows position, lap counter, race clock, speed, held item, drift
-  charge and a live progress strip with every racer's dot. The finish
-  brings a full standings panel with times.
+- HUD shows a big "5th / 8" position, lap counter, race clock, speed, held
+  item and drift charge, plus a live **timing tower** (all 8 racers with
+  gaps to you), a **minimap** with every kart's dot, and a race-progress
+  strip. The finish brings a full standings panel with times.
 
 ## Layout
 
